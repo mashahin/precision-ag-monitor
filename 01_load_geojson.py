@@ -2,10 +2,6 @@ import os
 import geopandas as gpd
 from sqlalchemy import create_engine
 
-#from dotenv import load_dotenv
-#load_dotenv(".env")
-#engine = create_engine(os.getenv("DATABASE_URL"))
-
 # Read .env directly using built-in Python
 with open(".env") as f:
     for line in f:
@@ -20,7 +16,6 @@ db_url = os.getenv("DATABASE_URL")
 if db_url.startswith("postgresql://"):
     db_url = db_url.replace("postgresql://", "postgresql+psycopg://", 1)
 
-
 engine = create_engine(db_url)
 
 # 1. Load your drawn GeoJSON
@@ -34,10 +29,8 @@ fields_gdf = fields_gdf.to_crs("EPSG:4326")
 fields_gdf.to_file("data/powerbi_fields.geojson", driver="GeoJSON")
 
 # 4. Push to PostgreSQL / PostGIS
-#engine = create_engine("postgresql://postgres:YOUR_PASSWORD@localhost:5432/ag_monitor_db")
 fields_gdf[["field_id", "crop_type", "acreage", "geometry"]].rename(
     columns={"geometry": "geom"}
 ).set_geometry("geom").to_postgis("dim_fields", engine, if_exists="append", index=False)
-
 
 print(f"Loaded {len(fields_gdf)} fields into dim_fields!")
