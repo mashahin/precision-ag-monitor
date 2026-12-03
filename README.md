@@ -44,8 +44,9 @@ Large-scale farms, independent agronomists, and crop insurers manage thousands o
                                   ▼
 ┌───────────────────────────────────────────────────────────────────┐
 │                 Power BI Executive Decision Dashboard             │
-│  • Interactive Red/Amber/Green parcel map (`Shape Map` / GeoJSON) │
-│  • Field growth trajectory vs. regional same-crop benchmark      │
+│  • Interactive Red/Amber/Green parcel map (`Shape Map` / TopoJSON |
+|    calibrated from 0.50 to 0.95 NDVI)                             │
+│  • Field growth trajectory vs. regional same-crop benchmark       │
 │  • 14-day rainfall correlation & exportable scouting action table │
 └───────────────────────────────────────────────────────────────────┘
 ```
