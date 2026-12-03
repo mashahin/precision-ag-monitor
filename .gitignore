@@ -1,8 +1,7 @@
 .env
-_pycache__/*.*/*
+venv/
+_pycache__/
 *.pyc
 data/*.tif
-*.pbix
-*.git
 *.zip
-
+docs/*.*

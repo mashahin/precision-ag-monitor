@@ -29,6 +29,11 @@ fields_gdf = fields_gdf.to_crs("EPSG:4326")
 fields_gdf.to_file("data/powerbi_fields.geojson", driver="GeoJSON")
 
 # 4. Push to PostgreSQL / PostGIS
+from sqlalchemy import text
+# Clear existing fields (and any linked metrics) safely before reloading
+with engine.begin() as conn:
+    conn.execute(text("TRUNCATE TABLE dim_fields RESTART IDENTITY CASCADE;"))
+# Now append the fresh GeoJSON records cleanly
 fields_gdf[["field_id", "crop_type", "acreage", "geometry"]].rename(
     columns={"geometry": "geom"}
 ).set_geometry("geom").to_postgis("dim_fields", engine, if_exists="append", index=False)
